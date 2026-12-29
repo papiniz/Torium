@@ -1,0 +1,41 @@
+name: Torium CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore WebView2 Native SDK
+        run: |
+          nuget install Microsoft.Web.WebView2 -Version 1.0.4258.31 -OutputDirectory "$env:USERPROFILE\.nuget\packages"
+
+      - name: Configure & Build (Release x64)
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DWEBVIEW2_SDK_DIR="$env:USERPROFILE\.nuget\packages\Microsoft.Web.WebView2.1.0.4258.31\build\native"
+          cmake --build build --config Release --parallel
+
+      - name: Run Unit Tests
+        run: .\build\Release\torium_tests.exe
+
+      - name: Run E2E RE & Tracer Checks
+        run: |
+          .\build\Release\torium-cli.exe doctor
+          .\build\Release\torium-cli.exe trace --launch .\build\Release\torium_re_test_target.exe --nt-only --quiet --out re.torium --export-re ida.py
+          .\build\Release\torium-cli.exe trace --launch .\build\Release\torium_re_test_target.exe --hw-bp --api NtAllocateVirtualMemory,NtProtectVirtualMemory,NtCreateFile,NtClose --quiet
+          .\build\Release\torium-cli.exe trace --launch .\build\Release\torium_test_target.exe --quiet --export-cpp repro.cpp
+          Select-String -Path ida.py -Pattern "idc.set_cmt" -Quiet
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Torium-win64-Release
+          path: |
+            build/Release/Torium.exe
+            build/Release/torium-cli.exe

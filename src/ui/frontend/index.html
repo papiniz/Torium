@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torium</title>
+<style>
+/*__TORIUM_CSS__*/
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" class="brand-logo" alt="Torium">
+      <span class="brand-title">TORIUM</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="tracer">Trace</button>
+      <button class="tab" data-tab="dynimports">Dynamic Imports</button>
+      <button class="tab" data-tab="memmap">Memory Map</button>
+      <button class="tab" data-tab="kernel">Kernel</button>
+      <button class="tab" data-tab="repro">Reproducer</button>
+      <button class="tab" data-tab="diff">Diff</button>
+      <button class="tab" data-tab="doctor">Environment</button>
+    </nav>
+    <div id="statusBadge" class="status-text">Idle</div>
+  </header>
+
+  <main class="workspace">
+    <!-- TRACE -->
+    <section id="tab-tracer" class="panel active">
+      <div class="toolbar">
+        <input id="targetExe" class="input grow" type="text" placeholder="Target executable (.exe)">
+        <button id="btnPickExe" class="btn">Browse</button>
+        <input id="targetArgs" class="input w-args" type="text" placeholder="Args">
+        <input id="attachPid" class="input w-pid" type="number" min="0" placeholder="PID">
+        <button id="btnPickProc" class="btn">Attach...</button>
+        <select id="engineMode" class="input w-eng" title="Breakpoint Engine">
+          <option value="int3">INT3 (Full)</option>
+          <option value="nt">INT3 (NT-Only)</option>
+          <option value="hwbp">HW BP (DR0-3)</option>
+        </select>
+        <select id="catFilter" class="input w-cat">
+          <option value="">All Categories</option>
+          <option value="File">File</option>
+          <option value="Registry">Registry</option>
+          <option value="Memory">Memory</option>
+          <option value="Network">Network</option>
+          <option value="Loader">Loader</option>
+          <option value="Crypto">Crypto</option>
+          <option value="Process">Process</option>
+        </select>
+        <label class="chk"><input id="chkHideWrappers" type="checkbox" checked> Collapse Wrappers</label>
+        <label class="chk"><input id="chkStacks" type="checkbox"> Stacks</label>
+        <button id="btnRunTrace" class="btn primary">Run</button>
+        <button id="btnStopTrace" class="btn" disabled>Stop</button>
+        <button id="btnSaveSession" class="btn" disabled>Save</button>
+      </div>
+
+      <div class="split">
+        <div class="table-wrap">
+          <table class="grid trace-grid">
+            <thead>
+              <tr>
+                <th class="col-seq">#</th>
+                <th class="col-tid">TID</th>
+                <th class="col-caller">Caller</th>
+                <th class="col-api">Module!API</th>
+                <th class="col-args">Arguments</th>
+                <th class="col-ret">Return</th>
+                <th class="col-us">us</th>
+              </tr>
+            </thead>
+            <tbody id="traceBody"></tbody>
+          </table>
+        </div>
+        <aside class="inspector">
+          <div class="inspector-head">Inspector</div>
+          <div id="inspectorBody" class="inspector-body muted">Select a row to view decoded structs, caller section, hex preview, and call stack.</div>
+          <div class="inspector-head">Unclosed Handles (<span id="leakCount">0</span>)</div>
+          <div id="leakList" class="leak-list muted">None</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DYNAMIC IMPORTS & CODE TRANSITIONS -->
+    <section id="tab-dynimports" class="panel">
+      <div class="toolbar">
+        <span id="dynSummary" class="muted grow">Run a trace to reconstruct runtime-resolved &amp; direct NT imports.</span>
+        <button id="btnExportIda" class="btn" disabled>Export IDAPython</button>
+        <button id="btnExportX64" class="btn primary" disabled>Export x64dbg</button>
+      </div>
+      <div class="split-v">
+        <div class="table-wrap full">
+          <table class="grid">
+            <thead>
+              <tr>
+                <th>Caller Module</th>
+                <th>Section</th>
+                <th>Caller Addr</th>
+                <th>Resolver</th>
+                <th>Target API</th>
+                <th>Resolved Addr</th>
+                <th>Hits</th>
+              </tr>
+            </thead>
+            <tbody id="dynBody"></tbody>
+          </table>
+        </div>
+        <div class="subpanel">
+          <div class="inspector-head">Executable Memory Transitions (<span id="transCount">0</span>)</div>
+          <div class="table-wrap full">
+            <table class="grid">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>API</th>
+                  <th>Caller</th>
+                  <th>Base</th>
+                  <th>Size</th>
+                  <th>Protect</th>
+                  <th>Entropy</th>
+                  <th>PE</th>
+                </tr>
+              </thead>
+              <tbody id="transBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY MAP -->
+    <section id="tab-memmap" class="panel">
+      <div class="toolbar">
+        <select id="memFilter" class="input w-eng">
+          <option value="interesting">Exec / RWX / Unbacked</option>
+          <option value="rwx">RWX Only</option>
+          <option value="all">All Committed</option>
+        </select>
+        <input id="memSearch" class="input grow" type="text" placeholder="Filter by module, section, or address...">
+        <span id="memSummary" class="muted"></span>
+      </div>
+      <div class="table-wrap full">
+        <table class="grid mem-grid">
+          <thead>
+            <tr>
+              <th>Base</th>
+              <th>Size</th>
+              <th>Protect</th>
+              <th>Type</th>
+              <th>Module</th>
+              <th>Section</th>
+              <th>Entropy</th>
+              <th>PE</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="memBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KERNEL -->
+    <section id="tab-kernel" class="panel">
+      <div class="toolbar">
+        <select id="kernelMode" class="input w-eng">
+          <option value="etw">Kernel ETW</option>
+          <option value="driver">ToriumDrv.sys</option>
+        </select>
+        <input id="kernelSec" class="input w-pid" type="number" min="1" max="30" value="2" title="Seconds">
+        <input id="kernelPid" class="input w-pid" type="number" min="0" placeholder="PID">
+        <button id="btnRunKernel" class="btn primary">Capture</button>
+        <span id="kernelMeta" class="muted"></span>
+      </div>
+      <div class="table-wrap full">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Source</th>
+              <th>PID</th>
+              <th>TID</th>
+              <th>Category</th>
+              <th>Event</th>
+              <th>Properties</th>
+            </tr>
+          </thead>
+          <tbody id="kernelBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REPRODUCER -->
+    <section id="tab-repro" class="panel">
+      <div class="toolbar">
+        <span class="muted grow">C++20 reproduction source</span>
+        <button id="btnCopyCpp" class="btn">Copy</button>
+        <button id="btnSaveCpp" class="btn primary">Export .cpp</button>
+      </div>
+      <pre id="cppCode" class="codebox">// Run a trace to generate C++20 reproduction code.</pre>
+    </section>
+
+    <!-- DIFF -->
+    <section id="tab-diff" class="panel">
+      <div class="toolbar">
+        <input id="diffPathA" class="input grow" type="text" placeholder="Session A (.torium)">
+        <button id="btnPickA" class="btn">Pick A</button>
+        <input id="diffPathB" class="input grow" type="text" placeholder="Session B (.torium)">
+        <button id="btnPickB" class="btn">Pick B</button>
+        <button id="btnRunDiff" class="btn primary">Diff</button>
+      </div>
+      <pre id="diffOut" class="codebox">Select two .torium trace files to compare.</pre>
+    </section>
+
+    <!-- ENVIRONMENT -->
+    <section id="tab-doctor" class="panel">
+      <div class="toolbar">
+        <span class="muted grow">Host &amp; driver diagnostics</span>
+        <button id="btnRefreshDoctor" class="btn primary">Refresh</button>
+      </div>
+      <div id="doctorGrid" class="kv-grid"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="statusText"></span>
+    <span id="schemaMeta" class="muted"></span>
+  </footer>
+</div>
+
+<!-- PROCESS PICKER MODAL -->
+<div id="procModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="toolbar">
+      <span class="brand-title grow">Attach to Process</span>
+      <input id="procSearch" class="input w-args" type="text" placeholder="Filter name or PID...">
+      <button id="btnCloseProc" class="btn">Close</button>
+    </div>
+    <div class="table-wrap full">
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Arch</th>
+            <th>Name</th>
+            <th>Path</th>
+          </tr>
+        </thead>
+        <tbody id="procBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__TORIUM_JS__*/
+</script>
+</body>
+</html>

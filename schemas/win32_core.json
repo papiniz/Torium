@@ -1,0 +1,3919 @@
+{
+  "version": "2.0.0",
+  "enums": {
+    "DesiredAccess": [
+      {
+        "name": "GENERIC_READ",
+        "value": 2147483648
+      },
+      {
+        "name": "GENERIC_WRITE",
+        "value": 1073741824
+      },
+      {
+        "name": "GENERIC_EXECUTE",
+        "value": 536870912
+      },
+      {
+        "name": "GENERIC_ALL",
+        "value": 268435456
+      },
+      {
+        "name": "DELETE",
+        "value": 65536
+      },
+      {
+        "name": "READ_CONTROL",
+        "value": 131072
+      },
+      {
+        "name": "SYNCHRONIZE",
+        "value": 1048576
+      }
+    ],
+    "ShareMode": [
+      {
+        "name": "FILE_SHARE_READ",
+        "value": 1
+      },
+      {
+        "name": "FILE_SHARE_WRITE",
+        "value": 2
+      },
+      {
+        "name": "FILE_SHARE_DELETE",
+        "value": 4
+      }
+    ],
+    "CreationDisposition": [
+      {
+        "name": "CREATE_NEW",
+        "value": 1
+      },
+      {
+        "name": "CREATE_ALWAYS",
+        "value": 2
+      },
+      {
+        "name": "OPEN_EXISTING",
+        "value": 3
+      },
+      {
+        "name": "OPEN_ALWAYS",
+        "value": 4
+      },
+      {
+        "name": "TRUNCATE_EXISTING",
+        "value": 5
+      }
+    ],
+    "PageProtection": [
+      {
+        "name": "PAGE_NOACCESS",
+        "value": 1
+      },
+      {
+        "name": "PAGE_READONLY",
+        "value": 2
+      },
+      {
+        "name": "PAGE_READWRITE",
+        "value": 4
+      },
+      {
+        "name": "PAGE_WRITECOPY",
+        "value": 8
+      },
+      {
+        "name": "PAGE_EXECUTE",
+        "value": 16
+      },
+      {
+        "name": "PAGE_EXECUTE_READ",
+        "value": 32
+      },
+      {
+        "name": "PAGE_EXECUTE_READWRITE",
+        "value": 64
+      },
+      {
+        "name": "PAGE_EXECUTE_WRITECOPY",
+        "value": 128
+      }
+    ],
+    "AllocType": [
+      {
+        "name": "MEM_COMMIT",
+        "value": 4096
+      },
+      {
+        "name": "MEM_RESERVE",
+        "value": 8192
+      },
+      {
+        "name": "MEM_DECOMMIT",
+        "value": 16384
+      },
+      {
+        "name": "MEM_RELEASE",
+        "value": 32768
+      }
+    ],
+    "RegRootKey": [
+      {
+        "name": "HKEY_CLASSES_ROOT",
+        "value": 2147483648
+      },
+      {
+        "name": "HKEY_CURRENT_USER",
+        "value": 2147483649
+      },
+      {
+        "name": "HKEY_LOCAL_MACHINE",
+        "value": 2147483650
+      },
+      {
+        "name": "HKEY_USERS",
+        "value": 2147483651
+      }
+    ],
+    "RegAccess": [
+      {
+        "name": "KEY_QUERY_VALUE",
+        "value": 1
+      },
+      {
+        "name": "KEY_SET_VALUE",
+        "value": 2
+      },
+      {
+        "name": "KEY_CREATE_SUB_KEY",
+        "value": 4
+      },
+      {
+        "name": "KEY_ENUMERATE_SUB_KEYS",
+        "value": 8
+      },
+      {
+        "name": "KEY_READ",
+        "value": 131097
+      },
+      {
+        "name": "KEY_WRITE",
+        "value": 131078
+      },
+      {
+        "name": "KEY_ALL_ACCESS",
+        "value": 983103
+      }
+    ],
+    "AddressFamily": [
+      {
+        "name": "AF_UNSPEC",
+        "value": 0
+      },
+      {
+        "name": "AF_INET",
+        "value": 2
+      },
+      {
+        "name": "AF_INET6",
+        "value": 23
+      }
+    ],
+    "SocketType": [
+      {
+        "name": "SOCK_STREAM",
+        "value": 1
+      },
+      {
+        "name": "SOCK_DGRAM",
+        "value": 2
+      },
+      {
+        "name": "SOCK_RAW",
+        "value": 3
+      }
+    ],
+    "ProcessInfoClass": [
+      {
+        "name": "ProcessBasicInformation",
+        "value": 0
+      },
+      {
+        "name": "ProcessDebugPort",
+        "value": 7
+      },
+      {
+        "name": "ProcessWow64Information",
+        "value": 26
+      },
+      {
+        "name": "ProcessImageFileName",
+        "value": 27
+      },
+      {
+        "name": "ProcessDebugObjectHandle",
+        "value": 30
+      },
+      {
+        "name": "ProcessDebugFlags",
+        "value": 31
+      },
+      {
+        "name": "ProcessBreakOnTermination",
+        "value": 29
+      }
+    ],
+    "SystemInfoClass": [
+      {
+        "name": "SystemBasicInformation",
+        "value": 0
+      },
+      {
+        "name": "SystemProcessInformation",
+        "value": 5
+      },
+      {
+        "name": "SystemModuleInformation",
+        "value": 11
+      },
+      {
+        "name": "SystemHandleInformation",
+        "value": 16
+      },
+      {
+        "name": "SystemKernelDebuggerInformation",
+        "value": 35
+      },
+      {
+        "name": "SystemCodeIntegrityInformation",
+        "value": 103
+      }
+    ]
+  },
+  "apis": [
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateFileW",
+      "category": "File",
+      "returnType": "HANDLE",
+      "opensHandle": "File",
+      "handleNameArg": 0,
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "DWORD",
+          "enum": "DesiredAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "dwShareMode",
+          "type": "DWORD",
+          "enum": "ShareMode",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "lpSecurityAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwCreationDisposition",
+          "type": "DWORD",
+          "enum": "CreationDisposition",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "dwFlagsAndAttributes",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "hTemplateFile",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateFileA",
+      "category": "File",
+      "returnType": "HANDLE",
+      "opensHandle": "File",
+      "handleNameArg": 0,
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "DWORD",
+          "enum": "DesiredAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "dwShareMode",
+          "type": "DWORD",
+          "enum": "ShareMode",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "lpSecurityAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwCreationDisposition",
+          "type": "DWORD",
+          "enum": "CreationDisposition",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "dwFlagsAndAttributes",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "hTemplateFile",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "ReadFile",
+      "category": "File",
+      "returnType": "BOOL",
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2,
+      "args": [
+        {
+          "name": "hFile",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpBuffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "nNumberOfBytesToRead",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpNumberOfBytesRead",
+          "type": "LPDWORD",
+          "dir": "out"
+        },
+        {
+          "name": "lpOverlapped",
+          "type": "PTR",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "WriteFile",
+      "category": "File",
+      "returnType": "BOOL",
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2,
+      "args": [
+        {
+          "name": "hFile",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpBuffer",
+          "type": "LPCVOID",
+          "dir": "in"
+        },
+        {
+          "name": "nNumberOfBytesToWrite",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpNumberOfBytesWritten",
+          "type": "LPDWORD",
+          "dir": "out"
+        },
+        {
+          "name": "lpOverlapped",
+          "type": "PTR",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CloseHandle",
+      "category": "Process",
+      "returnType": "BOOL",
+      "closesHandleArg": 0,
+      "args": [
+        {
+          "name": "hObject",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "DeleteFileW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "VirtualAlloc",
+      "category": "Memory",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "lpAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "flAllocationType",
+          "type": "DWORD",
+          "enum": "AllocType",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "flProtect",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "VirtualProtect",
+      "category": "Memory",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "flNewProtect",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "lpflOldProtect",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "VirtualFree",
+      "category": "Memory",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "dwFreeType",
+          "type": "DWORD",
+          "enum": "AllocType",
+          "flags": true,
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "OpenProcess",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "opensHandle": "Process",
+      "args": [
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "bInheritHandle",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "dwProcessId",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "WriteProcessMemory",
+      "category": "Memory",
+      "returnType": "BOOL",
+      "bufferPtrArg": 2,
+      "bufferLenArg": 3,
+      "args": [
+        {
+          "name": "hProcess",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpBaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpBuffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "nSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "lpNumberOfBytesWritten",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "ReadProcessMemory",
+      "category": "Memory",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hProcess",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpBaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpBuffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "nSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "lpNumberOfBytesRead",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateRemoteThread",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "opensHandle": "Thread",
+      "args": [
+        {
+          "name": "hProcess",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpThreadAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwStackSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "lpStartAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpParameter",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwCreationFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "LoadLibraryW",
+      "category": "Loader",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpLibFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "LoadLibraryA",
+      "category": "Loader",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpLibFileName",
+          "type": "LPCSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "LoadLibraryExW",
+      "category": "Loader",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpLibFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "hFile",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "GetProcAddress",
+      "category": "Loader",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "hModule",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpProcName",
+          "type": "LPCSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateProcessW",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpApplicationName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpCommandLine",
+          "type": "LPCWSTR",
+          "dir": "inout"
+        },
+        {
+          "name": "lpProcessAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpThreadAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "bInheritHandles",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "dwCreationFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "IsDebuggerPresent",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": []
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CheckRemoteDebuggerPresent",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hProcess",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pbDebuggerPresent",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegOpenKeyExW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "opensHandle": "RegKey",
+      "handleOutArg": 4,
+      "handleNameArg": 1,
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "enum": "RegRootKey",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "lpSubKey",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "ulOptions",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "samDesired",
+          "type": "DWORD",
+          "enum": "RegAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "phkResult",
+          "type": "PHKEY",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegCreateKeyExW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "opensHandle": "RegKey",
+      "handleOutArg": 7,
+      "handleNameArg": 1,
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "enum": "RegRootKey",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "lpSubKey",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "Reserved",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpClass",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwOptions",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "samDesired",
+          "type": "DWORD",
+          "enum": "RegAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "lpSecurityAttributes",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "phkResult",
+          "type": "PHKEY",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegQueryValueExW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "dir": "in"
+        },
+        {
+          "name": "lpValueName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpReserved",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpType",
+          "type": "LPDWORD",
+          "dir": "out"
+        },
+        {
+          "name": "lpData",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "lpcbData",
+          "type": "LPDWORD",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegSetValueExW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "bufferPtrArg": 4,
+      "bufferLenArg": 5,
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "dir": "in"
+        },
+        {
+          "name": "lpValueName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "Reserved",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwType",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpData",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "cbData",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegCloseKey",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "closesHandleArg": 0,
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "WSAStartup",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "wVersionRequested",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "lpWSAData",
+          "type": "PTR",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "socket",
+      "category": "Network",
+      "returnType": "SOCKET",
+      "opensHandle": "Socket",
+      "args": [
+        {
+          "name": "af",
+          "type": "DWORD",
+          "enum": "AddressFamily",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "type",
+          "type": "DWORD",
+          "enum": "SocketType",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "protocol",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "connect",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "name",
+          "type": "SOCKADDR",
+          "dir": "in"
+        },
+        {
+          "name": "namelen",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "send",
+      "category": "Network",
+      "returnType": "INT",
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2,
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "buf",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "len",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "flags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "recv",
+      "category": "Network",
+      "returnType": "INT",
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2,
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "buf",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "len",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "flags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "closesocket",
+      "category": "Network",
+      "returnType": "INT",
+      "closesHandleArg": 0,
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "winhttp.dll",
+      "altModules": [],
+      "name": "WinHttpOpen",
+      "category": "Network",
+      "returnType": "HANDLE",
+      "opensHandle": "WinHttp",
+      "handleNameArg": 0,
+      "args": [
+        {
+          "name": "pszAgentW",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwAccessType",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "pszProxyW",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pszProxyBypassW",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "winhttp.dll",
+      "altModules": [],
+      "name": "WinHttpConnect",
+      "category": "Network",
+      "returnType": "HANDLE",
+      "opensHandle": "WinHttp",
+      "handleNameArg": 1,
+      "args": [
+        {
+          "name": "hSession",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pswzServerName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "nServerPort",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwReserved",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "bcrypt.dll",
+      "altModules": [],
+      "name": "BCryptDecrypt",
+      "category": "Crypto",
+      "returnType": "NTSTATUS",
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2,
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pbInput",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "cbInput",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "pPaddingInfo",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "pbIV",
+          "type": "PTR",
+          "dir": "inout"
+        },
+        {
+          "name": "cbIV",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtAllocateVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "ZeroBits",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "RegionSize",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "AllocationType",
+          "type": "DWORD",
+          "enum": "AllocType",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "Protect",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtProtectVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "RegionSize",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "NewProtect",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "OldProtect",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtFreeVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "RegionSize",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "FreeType",
+          "type": "DWORD",
+          "enum": "AllocType",
+          "flags": true,
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateSection",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "opensHandle": "Section",
+      "handleOutArg": 0,
+      "handleNameArg": 2,
+      "args": [
+        {
+          "name": "SectionHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "MaximumSize",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "SectionPageProtection",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "AllocationAttributes",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtMapViewOfSection",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "SectionHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PHANDLE",
+          "dir": "inout"
+        },
+        {
+          "name": "ZeroBits",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "CommitSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "SectionOffset",
+          "type": "PTR",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "opensHandle": "File",
+      "handleOutArg": 0,
+      "handleNameArg": 2,
+      "args": [
+        {
+          "name": "FileHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "DWORD",
+          "enum": "DesiredAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "IoStatusBlock",
+          "type": "IO_STATUS_BLOCK",
+          "dir": "out"
+        },
+        {
+          "name": "AllocationSize",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "FileAttributes",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtOpenFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "opensHandle": "File",
+      "handleOutArg": 0,
+      "handleNameArg": 2,
+      "args": [
+        {
+          "name": "FileHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "DWORD",
+          "enum": "DesiredAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "IoStatusBlock",
+          "type": "IO_STATUS_BLOCK",
+          "dir": "out"
+        },
+        {
+          "name": "ShareAccess",
+          "type": "DWORD",
+          "enum": "ShareMode",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "OpenOptions",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtWriteFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "bufferPtrArg": 5,
+      "bufferLenArg": 6,
+      "args": [
+        {
+          "name": "FileHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "Event",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ApcRoutine",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcContext",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "IoStatusBlock",
+          "type": "IO_STATUS_BLOCK",
+          "dir": "out"
+        },
+        {
+          "name": "Buffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "Length",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtReadFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "bufferPtrArg": 5,
+      "bufferLenArg": 6,
+      "args": [
+        {
+          "name": "FileHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "Event",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ApcRoutine",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcContext",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "IoStatusBlock",
+          "type": "IO_STATUS_BLOCK",
+          "dir": "out"
+        },
+        {
+          "name": "Buffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "Length",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtOpenKey",
+      "category": "Registry",
+      "returnType": "NTSTATUS",
+      "opensHandle": "RegKey",
+      "handleOutArg": 0,
+      "handleNameArg": 2,
+      "args": [
+        {
+          "name": "KeyHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "DWORD",
+          "enum": "RegAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateKey",
+      "category": "Registry",
+      "returnType": "NTSTATUS",
+      "opensHandle": "RegKey",
+      "handleOutArg": 0,
+      "handleNameArg": 2,
+      "args": [
+        {
+          "name": "KeyHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "DWORD",
+          "enum": "RegAccess",
+          "flags": true,
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQueryValueKey",
+      "category": "Registry",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "KeyHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ValueName",
+          "type": "UNICODE_STRING",
+          "dir": "in"
+        },
+        {
+          "name": "KeyValueInformationClass",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "KeyValueInformation",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "Length",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ResultLength",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtDeviceIoControlFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "bufferPtrArg": 6,
+      "bufferLenArg": 7,
+      "args": [
+        {
+          "name": "FileHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "Event",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ApcRoutine",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcContext",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "IoStatusBlock",
+          "type": "IO_STATUS_BLOCK",
+          "dir": "out"
+        },
+        {
+          "name": "IoControlCode",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "InputBuffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "InputBufferLength",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQueryInformationProcess",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ProcessInformationClass",
+          "type": "DWORD",
+          "enum": "ProcessInfoClass",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "ProcessInformation",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "ProcessInformationLength",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ReturnLength",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQuerySystemInformation",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "SystemInformationClass",
+          "type": "DWORD",
+          "enum": "SystemInfoClass",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "SystemInformation",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "SystemInformationLength",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ReturnLength",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtOpenProcess",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "opensHandle": "Process",
+      "handleOutArg": 0,
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "ClientId",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateThreadEx",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "opensHandle": "Thread",
+      "handleOutArg": 0,
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "StartRoutine",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "Argument",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "LdrLoadDll",
+      "category": "Loader",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "PathToFile",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "Flags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ModuleFileName",
+          "type": "UNICODE_STRING",
+          "dir": "in"
+        },
+        {
+          "name": "ModuleHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "LdrGetProcedureAddress",
+      "category": "Loader",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "DllHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ProcedureName",
+          "type": "ANSI_STRING",
+          "dir": "in"
+        },
+        {
+          "name": "ProcedureNumber",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ProcedureAddress",
+          "type": "PHANDLE",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "RtlAddVectoredExceptionHandler",
+      "category": "Process",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "First",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "Handler",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtClose",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "closesHandleArg": 0,
+      "args": [
+        {
+          "name": "Handle",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateFileMappingW",
+      "category": "File",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "hFile",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpFileMappingAttributes",
+          "type": "SECURITY_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "flProtect",
+          "type": "DWORD",
+          "enum": "PageProtection",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "dwMaximumSizeHigh",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwMaximumSizeLow",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Section",
+      "handleNameArg": 5
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "MapViewOfFile",
+      "category": "Memory",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "hFileMappingObject",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "dwFileOffsetHigh",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwFileOffsetLow",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwNumberOfBytesToMap",
+          "type": "SIZE_T",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "UnmapViewOfFile",
+      "category": "Memory",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpBaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CopyFileW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpExistingFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpNewFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "bFailIfExists",
+          "type": "BOOL",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "MoveFileExW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpExistingFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpNewFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateDirectoryW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpPathName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpSecurityAttributes",
+          "type": "SECURITY_ATTRIBUTES",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RemoveDirectoryW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpPathName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "GetFileAttributesW",
+      "category": "File",
+      "returnType": "HEX32",
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "SetFileAttributesW",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwFileAttributes",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "DeviceIoControl",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hDevice",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "dwIoControlCode",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "lpInBuffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "nInBufferSize",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpOutBuffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "nOutBufferSize",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ],
+      "bufferPtrArg": 2,
+      "bufferLenArg": 3
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "FindFirstFileW",
+      "category": "File",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpFileName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpFindFileData",
+          "type": "PTR",
+          "dir": "out"
+        }
+      ],
+      "opensHandle": "Find",
+      "handleNameArg": 0
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "FindClose",
+      "category": "File",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hFindFile",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateThread",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpThreadAttributes",
+          "type": "SECURITY_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "dwStackSize",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "lpStartAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpParameter",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwCreationFlags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "lpThreadId",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ],
+      "opensHandle": "Thread"
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "OpenThread",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "bInheritHandle",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "dwThreadId",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Thread"
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "SuspendThread",
+      "category": "Process",
+      "returnType": "DWORD",
+      "args": [
+        {
+          "name": "hThread",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "ResumeThread",
+      "category": "Process",
+      "returnType": "DWORD",
+      "args": [
+        {
+          "name": "hThread",
+          "type": "HANDLE",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "GetThreadContext",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hThread",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpContext",
+          "type": "PTR",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "SetThreadContext",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hThread",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpContext",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateMutexW",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpMutexAttributes",
+          "type": "SECURITY_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "bInitialOwner",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "lpName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Mutex",
+      "handleNameArg": 2
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateEventW",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpEventAttributes",
+          "type": "SECURITY_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "bManualReset",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "bInitialState",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "lpName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Event",
+      "handleNameArg": 3
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateToolhelp32Snapshot",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "th32ProcessID",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Snapshot"
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "GetModuleHandleW",
+      "category": "Loader",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpModuleName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "GetModuleHandleA",
+      "category": "Loader",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpModuleName",
+          "type": "LPCSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "AddVectoredExceptionHandler",
+      "category": "Process",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "First",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "Handler",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "SetUnhandledExceptionFilter",
+      "category": "Process",
+      "returnType": "PTR",
+      "args": [
+        {
+          "name": "lpTopLevelExceptionFilter",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "kernel32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "CreateNamedPipeW",
+      "category": "File",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwOpenMode",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "dwPipeMode",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "nMaxInstances",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Pipe",
+      "handleNameArg": 0
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegDeleteKeyW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "enum": "RegRootKey",
+          "flags": false,
+          "dir": "in"
+        },
+        {
+          "name": "lpSubKey",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegDeleteValueW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "dir": "in"
+        },
+        {
+          "name": "lpValueName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [
+        "kernelbase.dll"
+      ],
+      "name": "RegEnumKeyExW",
+      "category": "Registry",
+      "returnType": "LSTATUS",
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HKEY",
+          "dir": "in"
+        },
+        {
+          "name": "dwIndex",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpName",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "lpcchName",
+          "type": "LPDWORD",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "OpenSCManagerW",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpDatabaseName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "SCManager",
+      "handleNameArg": 0
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "OpenServiceW",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "hSCManager",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpServiceName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Service",
+      "handleNameArg": 1
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "CreateServiceW",
+      "category": "Process",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "hSCManager",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpServiceName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "lpDisplayName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "dwServiceType",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "dwStartType",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Service",
+      "handleNameArg": 1
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "StartServiceW",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hService",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "dwNumServiceArgs",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpServiceArgVectors",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "OpenProcessToken",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "TokenHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "advapi32.dll",
+      "altModules": [],
+      "name": "AdjustTokenPrivileges",
+      "category": "Process",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "TokenHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "DisableAllPrivileges",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "NewState",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "BufferLength",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "crypt32.dll",
+      "altModules": [],
+      "name": "CryptUnprotectData",
+      "category": "Crypto",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "pDataIn",
+          "type": "DATA_BLOB",
+          "dir": "in"
+        },
+        {
+          "name": "ppszDataDescr",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "pOptionalEntropy",
+          "type": "DATA_BLOB",
+          "dir": "in"
+        },
+        {
+          "name": "pvReserved",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "pPromptStruct",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "pDataOut",
+          "type": "DATA_BLOB",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "crypt32.dll",
+      "altModules": [],
+      "name": "CryptStringToBinaryA",
+      "category": "Crypto",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "pszString",
+          "type": "LPCSTR",
+          "dir": "in"
+        },
+        {
+          "name": "cchString",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "pbBinary",
+          "type": "PTR",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "bcrypt.dll",
+      "altModules": [],
+      "name": "BCryptOpenAlgorithmProvider",
+      "category": "Crypto",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "phAlgorithm",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "pszAlgId",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pszImplementation",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "BCryptAlg",
+      "handleNameArg": 1
+    },
+    {
+      "module": "bcrypt.dll",
+      "altModules": [],
+      "name": "BCryptEncrypt",
+      "category": "Crypto",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "hKey",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pbInput",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "cbInput",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "pPaddingInfo",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "pbIV",
+          "type": "PTR",
+          "dir": "inout"
+        },
+        {
+          "name": "cbIV",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ],
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2
+    },
+    {
+      "module": "bcrypt.dll",
+      "altModules": [],
+      "name": "BCryptGenRandom",
+      "category": "Crypto",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "hAlgorithm",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pbBuffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "cbBuffer",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "dwFlags",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "winhttp.dll",
+      "altModules": [],
+      "name": "WinHttpOpenRequest",
+      "category": "Network",
+      "returnType": "HANDLE",
+      "args": [
+        {
+          "name": "hConnect",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "pwszVerb",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pwszObjectName",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pwszVersion",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pwszReferrer",
+          "type": "LPCWSTR",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "WinHttpReq",
+      "handleNameArg": 2
+    },
+    {
+      "module": "winhttp.dll",
+      "altModules": [],
+      "name": "WinHttpSendRequest",
+      "category": "Network",
+      "returnType": "BOOL",
+      "args": [
+        {
+          "name": "hRequest",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "lpszHeaders",
+          "type": "LPCWSTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwHeadersLength",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "lpOptional",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "dwOptionalLength",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "bind",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "name",
+          "type": "SOCKADDR",
+          "dir": "in"
+        },
+        {
+          "name": "namelen",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "listen",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "backlog",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "accept",
+      "category": "Network",
+      "returnType": "SOCKET",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "addr",
+          "type": "SOCKADDR",
+          "dir": "out"
+        },
+        {
+          "name": "addrlen",
+          "type": "LPDWORD",
+          "dir": "inout"
+        }
+      ],
+      "opensHandle": "Socket"
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "sendto",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "buf",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "len",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "flags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "to",
+          "type": "SOCKADDR",
+          "dir": "in"
+        }
+      ],
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "recvfrom",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "s",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "buf",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "len",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "flags",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "from",
+          "type": "SOCKADDR",
+          "dir": "out"
+        }
+      ],
+      "bufferPtrArg": 1,
+      "bufferLenArg": 2
+    },
+    {
+      "module": "ws2_32.dll",
+      "altModules": [],
+      "name": "getaddrinfo",
+      "category": "Network",
+      "returnType": "INT",
+      "args": [
+        {
+          "name": "pNodeName",
+          "type": "LPCSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pServiceName",
+          "type": "LPCSTR",
+          "dir": "in"
+        },
+        {
+          "name": "pHints",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ppResult",
+          "type": "PHANDLE",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQueryObject",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "Handle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectInformationClass",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectInformation",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "ObjectInformationLength",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ReturnLength",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQueryVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "MemoryInformationClass",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "MemoryInformation",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "MemoryInformationLength",
+          "type": "SIZE_T",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtWriteVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "Buffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "NumberOfBytesToWrite",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "NumberOfBytesWritten",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ],
+      "bufferPtrArg": 2,
+      "bufferLenArg": 3
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtReadVirtualMemory",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "Buffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "NumberOfBytesToRead",
+          "type": "SIZE_T",
+          "dir": "in"
+        },
+        {
+          "name": "NumberOfBytesRead",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtQueueApcThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ApcRoutine",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcArgument1",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcArgument2",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ApcArgument3",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtSuspendThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "PreviousSuspendCount",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtResumeThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "PreviousSuspendCount",
+          "type": "LPDWORD",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtGetContextThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ThreadContext",
+          "type": "PTR",
+          "dir": "inout"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtSetContextThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ThreadContext",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtSetInformationThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ThreadInformationClass",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "ThreadInformation",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "ThreadInformationLength",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtDelayExecution",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "Alertable",
+          "type": "BOOL",
+          "dir": "in"
+        },
+        {
+          "name": "DelayInterval",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtDeleteFile",
+      "category": "File",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtSetValueKey",
+      "category": "Registry",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "KeyHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ValueName",
+          "type": "UNICODE_STRING",
+          "dir": "in"
+        },
+        {
+          "name": "TitleIndex",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "Type",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "Data",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "DataSize",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtDuplicateObject",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "SourceProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "SourceHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "TargetProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "TargetHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtOpenThread",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ThreadHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "ClientId",
+          "type": "CLIENT_ID",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Thread",
+      "handleOutArg": 0,
+      "handleNameArg": 0
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtTerminateProcess",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "ExitStatus",
+          "type": "HEX32",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateMutant",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "MutantHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "InitialOwner",
+          "type": "BOOL",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Mutex",
+      "handleOutArg": 0,
+      "handleNameArg": 2
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtCreateEvent",
+      "category": "Process",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "EventHandle",
+          "type": "PHANDLE",
+          "dir": "out"
+        },
+        {
+          "name": "DesiredAccess",
+          "type": "HEX32",
+          "dir": "in"
+        },
+        {
+          "name": "ObjectAttributes",
+          "type": "OBJECT_ATTRIBUTES",
+          "dir": "in"
+        },
+        {
+          "name": "EventType",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "InitialState",
+          "type": "BOOL",
+          "dir": "in"
+        }
+      ],
+      "opensHandle": "Event",
+      "handleOutArg": 0,
+      "handleNameArg": 2
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "NtUnmapViewOfSection",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "ProcessHandle",
+          "type": "HANDLE",
+          "dir": "in"
+        },
+        {
+          "name": "BaseAddress",
+          "type": "PTR",
+          "dir": "in"
+        }
+      ]
+    },
+    {
+      "module": "ntdll.dll",
+      "altModules": [],
+      "name": "RtlDecompressBuffer",
+      "category": "Memory",
+      "returnType": "NTSTATUS",
+      "args": [
+        {
+          "name": "CompressionFormat",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "UncompressedBuffer",
+          "type": "PTR",
+          "dir": "out"
+        },
+        {
+          "name": "UncompressedBufferSize",
+          "type": "DWORD",
+          "dir": "in"
+        },
+        {
+          "name": "CompressedBuffer",
+          "type": "PTR",
+          "dir": "in"
+        },
+        {
+          "name": "CompressedBufferSize",
+          "type": "DWORD",
+          "dir": "in"
+        }
+      ]
+    }
+  ]
+}
